@@ -226,6 +226,25 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .pro-sec-skills { background: var(--surface); border-block: 1px solid var(--line); }
 .pro-skill-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
 
+/* ── Open source ── */
+.pro-repo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pro-repo-grid > li { display: flex; }
+.pro-repo {
+  width: 100%;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.pro-repo:hover { transform: translateY(-2px); border-color: var(--accent); }
+.pro-repo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pro-repo .pro-body { margin: 0; flex: 1; }
+.pro-repo-name { margin: 0; }
+.pro-repo-link { color: var(--accent); font-weight: 600; }
+
 /* ── Playground ── */
 .pro-play-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .pro-play {
@@ -299,6 +318,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .pro-sec-experience { grid-template-columns: 1fr; gap: 28px; }
   .pro-skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pro-play-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pro-repo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pro-contact { grid-template-columns: 1fr; }
 }
 
@@ -320,5 +340,6 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .pro-case-dl dd { margin-bottom: 10px; }
   .pro-skill-grid { grid-template-columns: 1fr; gap: 24px; }
   .pro-play-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pro-repo-grid { grid-template-columns: 1fr; }
   .pro-cta-row .pro-btn { flex: 1 1 auto; }
 }

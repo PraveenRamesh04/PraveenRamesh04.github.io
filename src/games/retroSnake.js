@@ -1,7 +1,7 @@
 /**
  * Retro Snake — arcade-cabinet mini-game
  *
- * Same arcade cabinet aesthetic as Pac-Man: CRT bezel, joystick, buttons.
+ * Same arcade cabinet aesthetic as Maze Chase: CRT bezel, joystick, buttons.
  * Classic snake gameplay: eat food, grow longer, avoid walls & yourself.
  *
  * Usage:

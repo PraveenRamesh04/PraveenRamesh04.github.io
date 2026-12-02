@@ -22,7 +22,7 @@ A comprehensive breakdown of every module, how they connect, and the logic drivi
    - [memoryMosaic.js](#52-memorymosaicjs)
    - [paperRocket.js](#53-paperrocketjs)
    - [timelineRunner.js](#54-timelinerunnerjs)
-   - [retroPacman.js](#55-retropacmanjs)
+   - [retroMaze.js](#55-retromazejs)
 6. [Data Flow](#6-data-flow)
 7. [Theme System](#7-theme-system)
 8. [Rendering Pipeline](#8-rendering-pipeline)
@@ -64,7 +64,7 @@ graph TB
         MM["memoryMosaic.js"]
         PR["paperRocket.js"]
         TR["timelineRunner.js"]
-        RP["retroPacman.js"]
+        RP["retroMaze.js"]
     end
 
     MAIN -.->|"import() on toggle"| HP
@@ -116,7 +116,7 @@ graph LR
             MM["memoryMosaic.js"]
             PR["paperRocket.js"]
             TR["timelineRunner.js"]
-            RP["retroPacman.js"]
+            RP["retroMaze.js"]
         end
 
         subgraph themes
@@ -449,7 +449,7 @@ return el;
 | `renderExperience(items)` | Work timeline | Cards with role, company, duration, bullet points |
 | `renderProjects(items)` | Project grid | Cards with tech badges, project links, optional mini-game |
 | `renderSkills(items)` | Skill pills | Styled buttons with skill names |
-| `renderArcade()` | Arcade game | Lazy-loads retro Pac-Man in an arcade cabinet |
+| `renderArcade()` | Arcade game | Lazy-loads retro Maze Chase in an arcade cabinet |
 | `renderContact(data)` | Contact card | Email link, location, copy-to-clipboard button |
 
 #### `renderHero` — Profile Image Swap
@@ -491,7 +491,7 @@ flowchart TD
 sequenceDiagram
     participant U as User
     participant BTN as Insert Coin Button
-    participant MOD as retroPacman.js
+    participant MOD as retroMaze.js
     participant HOST as .arcade-host div
 
     U->>BTN: Click "▶ Insert Coin"
@@ -665,9 +665,9 @@ flowchart TD
 
 ---
 
-### 5.5 `retroPacman.js`
+### 5.5 `retroMaze.js`
 
-**What:** A full retro Pac-Man game rendered inside an arcade cabinet UI.
+**What:** A full retro Maze Chase game rendered inside an arcade cabinet UI.
 
 ```mermaid
 flowchart TD
@@ -677,7 +677,7 @@ flowchart TD
     CANVAS --> STATE["createState()"]
 
     STATE --> MAP["Clone 19×21 tile map<br/>walls, dots, power pellets"]
-    MAP --> PAC["Pacman at (9,15)<br/>dir = LEFT"]
+    MAP --> PAC["Player at (9,15)<br/>dir = LEFT"]
     PAC --> GHOSTS["4 ghosts in house<br/>staggered release timers"]
 
     STATE --> INPUT["Input handlers"]
@@ -690,7 +690,7 @@ flowchart TD
     LOOP --> UPDATE["update(state)"]
     LOOP --> DRAW["draw(ctx, state)"]
 
-    UPDATE --> MOVEPAC["Move Pac-Man<br/>in current direction"]
+    UPDATE --> MOVEPAC["Move player<br/>in current direction"]
     MOVEPAC --> EAT{"Tile type?"}
     EAT -->|Dot| SCORE["+10 points"]
     EAT -->|Power| POWER["+50 + scare ghosts"]
@@ -699,7 +699,7 @@ flowchart TD
     UPDATE --> MOVEGH["Move ghosts"]
     MOVEGH --> AI{"Ghost scared?"}
     AI -->|Yes| RANDOM["Random direction"]
-    AI -->|No| CHASE["Chase Pac-Man<br/>(minimize distance)"]
+    AI -->|No| CHASE["Chase the player<br/>(minimize distance)"]
 
     UPDATE --> HIT{"Collision?"}
     HIT -->|Scared ghost| EATGHOST["Eat ghost → +200<br/>Send to house"]
@@ -716,7 +716,7 @@ flowchart TD
 
 ```mermaid
 graph TD
-    CAB["div.arcade-cabinet"] --> MARQUEE["div.arcade-marquee<br/>'PAC-MAN' title<br/>with LED blink"]
+    CAB["div.arcade-cabinet"] --> MARQUEE["div.arcade-marquee<br/>'MAZE CHASE' title<br/>with LED blink"]
     CAB --> BEZEL["div.arcade-bezel"]
     BEZEL --> WRAP["div.arcade-screen-wrap"]
     WRAP --> SCREEN["canvas.arcade-screen<br/>304×336 game area"]
@@ -753,7 +753,7 @@ Row 11: ████·█       █·████
 Row 12: ████·█ █████ █·████
 Row 13: █·················█
 Row 14: █·██·███·█·███·██·█
-Row 15: █○·█·····P·····█·○█  ← Pac-Man start
+Row 15: █○·█·····P·····█·○█  ← player start
 Row 16: ██·█·█·███·█·█·█·██
 Row 17: █····█···█···█····█
 Row 18: █·██████·█·██████·█
@@ -942,7 +942,7 @@ graph TD
     end
 
     subgraph Game CSS ["Injected at runtime"]
-        PACMAN["retroPacman.js<br/>injects #retro-pacman-css"]
+        MAZE["retroMaze.js<br/>injects #retro-maze-css"]
     end
 
     GF --> VARS
@@ -968,7 +968,7 @@ graph TD
 | **`_stop()` cleanup pattern** | Prevents memory leaks from `requestAnimationFrame` loops when sections re-render or games close. |
 | **CSS variables for design tokens** | Makes future theme variants easy — override variables without rewriting selectors. |
 | **`create()` helper vs innerHTML** | DOM API is safer (no XSS risk) and gives typed references for event listeners. |
-| **7 FPS for Pac-Man** | Neutral retro game feel — reduced from 10 FPS for a more relaxed play speed. |
+| **7 FPS for Maze Chase** | Neutral retro game feel — reduced from 10 FPS for a more relaxed play speed. |
 | **Arcade CSS injected by JS** | The arcade game is optional; its styles only load when the module is imported. Avoids bloating the theme CSS. |
 | **Profile orbit animation** | CSS `@keyframes profileOrbit` rotates an icon 360° around the hero profile image in 4s loop. |
 
@@ -980,14 +980,14 @@ This section documents the 8 UI/UX refinements applied in the `refine-ui` branch
 
 ### 12.1 Arcade moved to header
 
-The bottom arcade section (`renderArcade`) was removed. Instead, a small retro arcade-machine SVG icon sits in the header next to "Praveen Ramesh". Clicking it opens a full-screen overlay that dynamically imports and mounts the Pac-Man game.
+The bottom arcade section (`renderArcade`) was removed. Instead, a small retro arcade-machine SVG icon sits in the header next to "Praveen Ramesh". Clicking it opens a full-screen overlay that dynamically imports and mounts the Maze Chase game.
 
 ```mermaid
 sequenceDiagram
     participant U as User
     participant H as Header Icon
     participant O as Overlay
-    participant P as retroPacman.js
+    participant P as retroMaze.js
 
     U->>H: Click arcade icon
     H->>O: Create .arcade-overlay (full-screen)

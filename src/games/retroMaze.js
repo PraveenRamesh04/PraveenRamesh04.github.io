@@ -1,11 +1,11 @@
 /**
- * Retro Pac-Man — arcade-cabinet mini-game
+ * Retro Maze Chase — arcade-cabinet mini-game
  *
  * Renders a pixel-art arcade machine frame (CRT bezel, joystick, buttons)
- * and runs a classic Pac-Man maze inside the "screen".
+ * and runs a maze-chase game inside the "screen".
  *
  * Usage:
- *   import { mountArcade, unmountArcade } from './retroPacman.js';
+ *   import { mountArcade, unmountArcade } from './retroMaze.js';
  *   const cleanup = mountArcade(containerElement);
  *   // later: cleanup();
  */
@@ -389,7 +389,7 @@ function buildCabinetHTML() {
 <div class="arcade-cabinet">
   <!-- Marquee / Header -->
   <div class="arcade-marquee">
-    <span class="arcade-marquee-text">PAC-MAN</span>
+    <span class="arcade-marquee-text">MAZE CHASE</span>
   </div>
 
   <!-- CRT Screen Bezel -->
@@ -440,10 +440,10 @@ export function mountArcade(container) {
   // inject shared base arcade cabinet CSS
   injectBaseArcadeCSS();
 
-  // inject Pac-Man specific overrides (once)
-  if (!document.getElementById('retro-pacman-css')) {
+  // inject Maze Chase specific overrides (once)
+  if (!document.getElementById('retro-maze-css')) {
     const style = document.createElement('style');
-    style.id = 'retro-pacman-css';
+    style.id = 'retro-maze-css';
     style.textContent = ARCADE_CSS;
     document.head.appendChild(style);
   }
@@ -558,10 +558,10 @@ export function mountArcade(container) {
 }
 
 /* ════════════════════════════════════════════
-   CSS — Pac-Man specific (base cabinet styles in arcadeBase.js)
+   CSS — Maze Chase specific (base cabinet styles in arcadeBase.js)
    ════════════════════════════════════════════ */
 
 const ARCADE_CSS = `
-/* Pac-Man uses the default cabinet colours from arcadeBase.js,
+/* Maze Chase uses the default cabinet colours from arcadeBase.js,
    so no game-specific overrides are needed here.              */
 `;

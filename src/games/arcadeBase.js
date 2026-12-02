@@ -1,6 +1,6 @@
 /**
  * Shared arcade cabinet base CSS.
- * All arcade games (Pac-Man, Snake, Space Shooter) share this base styling.
+ * All arcade games (Maze Chase, Snake, Space Shooter) share this base styling.
  * Each game injects its own color-override CSS on top.
  */
 

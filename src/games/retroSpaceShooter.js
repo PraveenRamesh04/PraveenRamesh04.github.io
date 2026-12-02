@@ -1,7 +1,7 @@
 /**
  * Retro Space Shooter — arcade-cabinet mini-game
  *
- * Same arcade cabinet aesthetic as Pac-Man & Snake.
+ * Same arcade cabinet aesthetic as Maze Chase & Snake.
  * Vertical scrolling space shooter: dodge enemies, shoot lasers, survive waves.
  *
  * Usage:

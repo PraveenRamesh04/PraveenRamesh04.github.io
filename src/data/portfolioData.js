@@ -101,21 +101,49 @@ export const portfolioData = {
       ]
     }
   ],
+  // Open-source projects on GitHub (the pro theme shows entries with links.github).
   projects: [
     {
-      name: "AI Video Editing Platform",
-      description: "Cross-platform Flutter client for AI-assisted video editing.",
-      tech: ["Flutter", "Dart"]
+      name: "Launch Film Tool",
+      description: "One JSON file in, a 30-second product launch film out, in 16:9 and 9:16. HyperFrames scenes, with the sound synthesised in Python.",
+      tech: ["Python", "HyperFrames", "FFmpeg"],
+      url: "https://github.com/PraveenRamesh04/launch-film-tool",
+      links: { github: "https://github.com/PraveenRamesh04/launch-film-tool" }
     },
     {
-      name: "VR Simulation Modules",
-      description: "Interactive educational VR systems using Unity.",
-      tech: ["Unity", "C#"]
+      name: "Video Edit Tool",
+      description: "Turns a raw screen recording into a clean demo: cuts dead time, covers sensitive text with demo values and OCR-checks every frame.",
+      tech: ["Python", "FFmpeg", "OCR"],
+      url: "https://github.com/PraveenRamesh04/video-edit-tool",
+      links: { github: "https://github.com/PraveenRamesh04/video-edit-tool" }
     },
     {
-      name: "Web Game Prototypes",
-      description: "Browser-based experimental games and game jam entries.",
-      tech: ["JavaScript", "HTML", "Canvas"]
+      name: "Remotion Intro Video",
+      description: "A 78-second intro video written in React and rendered with Remotion, with a local voiceover and a generated music bed.",
+      tech: ["TypeScript", "React", "Remotion"],
+      url: "https://github.com/PraveenRamesh04/remotion-intro-video",
+      links: { github: "https://github.com/PraveenRamesh04/remotion-intro-video" }
+    },
+    {
+      name: "System Thinking",
+      description: "Flutter app to map a system, see it as a diagram and review it with Gemini.",
+      tech: ["Flutter", "Dart", "Gemini"],
+      url: "https://github.com/PraveenRamesh04/system_thinking",
+      links: { github: "https://github.com/PraveenRamesh04/system_thinking" }
+    },
+    {
+      name: "Product Deck Tool",
+      description: "Builds an editable PowerPoint product deck from version-controlled text files, with asset slots and a copy check.",
+      tech: ["Node.js", "PptxGenJS", "Python"],
+      url: "https://github.com/PraveenRamesh04/product-deck-tool",
+      links: { github: "https://github.com/PraveenRamesh04/product-deck-tool" }
+    },
+    {
+      name: "Work Around",
+      description: "Flutter job finder that sorts openings by distance from you or any place you type, as a list or a map.",
+      tech: ["Flutter", "Dart", "Maps"],
+      url: "https://github.com/PraveenRamesh04/work_around",
+      links: { github: "https://github.com/PraveenRamesh04/work_around" }
     },
     {
       name: "Auto Sprint",
@@ -155,15 +183,14 @@ export const portfolioData = {
     { name: "Tactiko", note: "itch.io", url: "https://praveenramesh.itch.io/tactiko" },
     { name: "Auto Sprint", note: "Unity · itch.io", url: "https://praveenramesh.itch.io/auto-sprint" },
     { name: "The Lone Ranger JD", note: "Unity · itch.io", url: "https://praveenramesh.itch.io/the-lone-ranger-jd" },
-    { name: "Pac-Man", note: "Play in browser", game: "./games/retroPacman.js" },
+    { name: "Maze Chase", note: "Play in browser", game: "./games/retroMaze.js" },
     { name: "Snake", note: "Play in browser", game: "./games/retroSnake.js" },
     { name: "Space Shooter", note: "Play in browser", game: "./games/retroSpaceShooter.js" }
   ],
   links: {
-    // Fill these in to show them in the nav and contact section.
-    resume: "",
-    linkedin: "",
-    github: "",
+    resume: "./assets/Praveen-Ramesh-Resume.pdf",
+    linkedin: "https://www.linkedin.com/in/praveen-ramesh-0066a21b1/",
+    github: "https://github.com/PraveenRamesh04",
     itch: "https://praveenramesh.itch.io"
   },
   contact: {

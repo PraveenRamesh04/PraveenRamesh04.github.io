@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════
    Pro — story-led professional theme
-   Hero → Impact → Story → Case studies → Experience →
+   Hero → Impact → Story → Case studies → Open source → Experience →
    Skills → Playground → Contact
    ═══════════════════════════════════════════════════════ */
 
@@ -39,6 +39,7 @@ export const sectionOrder = [
   'renderImpact',
   'renderStory',
   'renderCaseStudies',
+  'renderOpenSource',
   'renderExperience',
   'renderSkills',
   'renderPlayground',
@@ -51,7 +52,7 @@ export function renderNav(data) {
   const brand = text('a', 'pro-brand', data.hero.name, { href: '#top' });
 
   const menu = create('ul', 'pro-nav-links', { id: 'pro-nav-links' });
-  [['Work', '#work'], ['Story', '#story'], ['Experience', '#experience'], ['Playground', '#play'], ['Contact', '#contact']]
+  [['Work', '#work'], ['Code', '#code'], ['Story', '#story'], ['Experience', '#experience'], ['Playground', '#play'], ['Contact', '#contact']]
     .forEach(([label, href]) => {
       const li = create('li');
       li.appendChild(text('a', '', label, { href }));
@@ -175,6 +176,35 @@ export function renderCaseStudies(data) {
     list.appendChild(card);
   });
   el.appendChild(list);
+  return el;
+}
+
+/* ── Open source ── */
+export function renderOpenSource(data) {
+  const el = section('code', 'Open source', 'Things I built in the open');
+  const repos = (data.projects || []).filter((p) => p.links && p.links.github);
+  if (data.links && data.links.github) {
+    el.querySelector('.pro-section-head')
+      .appendChild(externalLink(data.links.github, 'All repos on GitHub ↗', 'pro-btn pro-btn-outline'));
+  }
+  const grid = create('ul', 'pro-repo-grid');
+  repos.forEach((p) => {
+    const li = create('li');
+    const card = create('a', 'pro-card pro-repo', { href: p.links.github, target: '_blank', rel: 'noopener' });
+    card.appendChild(text('h3', 'pro-h4 pro-repo-name', p.name));
+    card.appendChild(text('p', 'pro-body', p.description));
+    const tech = create('ul', 'pro-chips', { 'aria-label': 'Tech stack' });
+    (p.tech || []).forEach((t) => {
+      const chip = create('li');
+      chip.appendChild(text('span', 'pro-chip', t));
+      tech.appendChild(chip);
+    });
+    card.appendChild(tech);
+    card.appendChild(text('span', 'pro-meta pro-repo-link', 'View on GitHub ↗'));
+    li.appendChild(card);
+    grid.appendChild(li);
+  });
+  el.appendChild(grid);
   return el;
 }
 
