@@ -1065,25 +1065,29 @@ The contact section was redesigned as a neo-brutal card:
 
 ## 13. Pro Theme (default)
 
-A story-led professional theme in `src/themes/pro/`, loaded by default. The older looks are still available with `?theme=neo-dark` or `?theme=neo`.
+A GitHub-inspired dark theme in `src/themes/pro/`, loaded by default: Primer-like colours, system fonts, a profile sidebar and README-style boxes. The older looks are still available with `?theme=neo-dark` or `?theme=neo`.
 
 **Section order.** A theme can export `sectionOrder`, a list of render function names. `renderSections()` in `src/core/renderer.js` calls each one with the full `portfolioData` object. Themes without `sectionOrder` (neo, neo-dark) keep the original fixed order.
 
 | Order | Function | Data used |
 |-------|----------|-----------|
-| 1 | `renderNav` | `hero.name`, `links.resume` |
-| 2 | `renderHero` | `hero.title`, `hero.headline`, `hero.tagline` |
-| 3 | `renderImpact` | `impact[]` |
-| 4 | `renderStory` | `story.title`, `story.beats[]` |
-| 5 | `renderCaseStudies` | `caseStudies[]` (described by domain, never client names) |
-| 6 | `renderExperience` | `experience[]` |
-| 7 | `renderSkills` | `skillGroups[]` |
-| 8 | `renderPlayground` | `playground[]` (`game` = in-browser module, `url` = external) |
-| 9 | `renderContact` | `contact`, `links` |
+| 1 | `renderNav` | `hero.login`, `links` (top bar and section tabs) |
+| 2 | `renderSidebar` | `hero.avatar`, `hero.name`, `hero.login`, `hero.bio`, `contact`, `links`, `impact[]`, languages of the pinned repos |
+| 3 | `renderReadme` | `hero.headline`, `hero.tagline`, `story` |
+| 4 | `renderPython` | `python` (intro, points with repo names, API topics, example terminal lines) |
+| 5 | `renderPinned` | `projects[]` named in `pinned` (banner, language, topics) |
+| 6 | `renderCaseStudies` | `caseStudies[]` (described by domain, never client names) |
+| 7 | `renderExperience` | `experience[]` |
+| 8 | `renderSkills` | `skillGroups[]` |
+| 9 | `renderPlayground` | `playground[]` (`game` = in-browser module, `url` = external) |
+| 10 | `renderContact` | `contact`, `links` |
+
+**Layout.** `#site-root` is a two-column grid: `renderSidebar` sits in column 1, every other section in column 2. Below 768px it becomes one column. The header is full-bleed; its top bar scrolls away and the tabs stay.
 
 **Games.** `main.js` listens for clicks on any `[data-game]` element and opens that module's `mountArcade()` in the shared overlay. Playground tiles and the neo themes' header icons both use this. Escape or the Close button stops the game and returns focus to the button that opened it.
 
-**Links.** `links.resume`, `links.linkedin` and `links.github` are empty by default. Each one shows up in the nav and contact section only after it is filled in.
+**Images.** Pinned cards use each repo's `docs/banner.png`, resized to 1200px WebP in `assets/banners/`. The avatar is `assets/avatar.webp`, a square crop of `assets/profile-a.jpg`.
 
-**Styling.** Colours are tokens on `:root`, with a dark set under `prefers-color-scheme: dark`. The theme hides the static `.site-header` and skips the lightning background.
+**Résumé.** `links.resume` points at `assets/Praveen-Ramesh-Resume.pdf`; the top bar, sidebar, experience and contact sections all link to it.
 
+**Styling.** Colours are tokens on `:root` (dark only, `color-scheme: dark`). The language dots use GitHub's linguist colours. Icons are small inline SVGs drawn for this site. The theme hides the static `.site-header` and skips the lightning background.

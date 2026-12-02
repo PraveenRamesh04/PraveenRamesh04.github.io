@@ -7,7 +7,8 @@ My personal portfolio site: a static single-page app with three switchable theme
 **Try it:** [praveenramesh.work](https://praveenramesh.work)
 
 ## Features
-- Three themes: **pro** (default), **neo-dark** and **neo**. Pick one with `?theme=neo-dark` or `?theme=neo`.
+- Three themes: **pro** (default, styled after GitHub's dark theme), **neo-dark** and **neo**. Pick one with `?theme=neo-dark` or `?theme=neo`.
+- Pinned-repo cards with each project's banner, language and topics, and a downloadable résumé.
 - Three canvas arcade games in the Playground section: a maze chaser, Snake and a space shooter.
 - All content lives in one data file, so the text changes without touching the layout.
 - Respects `prefers-reduced-motion`.

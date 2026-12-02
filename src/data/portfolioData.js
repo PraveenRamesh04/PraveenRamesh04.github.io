@@ -1,15 +1,18 @@
 export const portfolioData = {
   hero: {
     name: "Praveen Ramesh",
-    title: "Flutter Engineer · Mobile, Web & Desktop",
-    headline: "Flutter engineer turning product ideas into polished cross-platform apps.",
+    login: "PraveenRamesh04",
+    avatar: "./assets/avatar.webp",
+    title: "Flutter and Python Developer · Mobile, Web, Desktop & Tooling",
+    headline: "Flutter apps on REST APIs. Python tools that check their own output.",
     tagline:
-      "5+ years building for mobile, web and desktop — owning the work from requirements and specs through to delivery.",
+      "5+ years in software. I build cross-platform Flutter apps for Android, iOS, web and desktop, and tested Python command-line tools and media pipelines — owning the work from requirements and specs through to delivery.",
+    bio: "Flutter and Python developer. Cross-platform apps on REST APIs, and tested Python CLIs and media pipelines.",
     variant: 'skeuo'
   },
   about: {
     description:
-      "Flutter engineer with 5+ years building software across mobile, web and desktop — and before that, Unity games and VR training simulations. I own products from requirement gathering and specs through development, with a focus on performance and user-friendly UI/UX."
+      "Flutter and Python developer with 5+ years building software across mobile, web and desktop — and before that, Unity games and VR training simulations. I own products from requirement gathering and specs through development, with a focus on performance and user-friendly UI/UX."
   },
   impact: [
     { value: "5+", label: "years building software" },
@@ -66,6 +69,27 @@ export const portfolioData = {
       tech: ["Flutter", "Memberships", "Resource access"]
     }
   ],
+  // Python and backend: evidence is the public Python repos plus the API work in the résumé.
+  python: {
+    title: "Python & backend",
+    intro: "Outside the app work, I write Python: packaged command-line tools and media pipelines with real test suites, plain-file configs that are validated before anything runs, and checks that exit non-zero so a script or CI job can stop on them.",
+    points: [
+      { text: "Packaged CLI with a `vedit` entry point, pyproject.toml, Ruff and 81 pytest tests", repo: "video-edit-tool" },
+      { text: "ffmpeg and ffprobe orchestration: freeze and scene detection, frame-exact renders, delivery checks", repo: "video-edit-tool" },
+      { text: "Image work with NumPy, SciPy and Pillow, plus an OCR gate (tesseract) that fails if sensitive text is still readable", repo: "video-edit-tool" },
+      { text: "JSON config validated up front, then a whole film project generated and its soundtrack synthesised with the standard library; 67 tests", repo: "launch-film-tool" },
+      { text: "python-pptx copy check and NumPy/Pillow backgrounds inside a Node build", repo: "product-deck-tool" }
+    ],
+    apis: ["REST APIs", "HTTP & JSON", "Async workflows", "Large-file uploads", "Transcoding & transcription", "Firebase", "Postman", "CI/CD"],
+    terminal: [
+      "$ python3 -m vedit gate out/demo/patched.mp4 out/demo/patches.json",
+      "PASS",
+      "$ python3 -m vedit gate out/demo/demo.mp4 out/demo/patches.json",
+      "FAIL: values account, email",
+      "$ python3 film.py render",
+      "renders/mosswick-16x9.mp4  renders/mosswick-9x16.mp4"
+    ]
+  },
   experience: [
     {
       role: "Flutter Developer",
@@ -101,12 +125,18 @@ export const portfolioData = {
       ]
     }
   ],
+  // Pinned repo cards in the pro theme, in this order (Python first; GitHub's limit of 6).
+  pinned: ["video-edit-tool", "launch-film-tool", "product-deck-tool", "system_thinking", "work_around", "remotion-intro-video"],
   // Open-source projects on GitHub (the pro theme shows entries with links.github).
   projects: [
     {
       name: "Launch Film Tool",
       description: "One JSON file in, a 30-second product launch film out, in 16:9 and 9:16. HyperFrames scenes, with the sound synthesised in Python.",
       tech: ["Python", "HyperFrames", "FFmpeg"],
+      repo: "launch-film-tool",
+      language: "Python",
+      topics: ["python", "ffmpeg", "hyperframes", "motion-graphics", "video"],
+      banner: "./assets/banners/launch-film-tool.webp",
       url: "https://github.com/PraveenRamesh04/launch-film-tool",
       links: { github: "https://github.com/PraveenRamesh04/launch-film-tool" }
     },
@@ -114,6 +144,10 @@ export const portfolioData = {
       name: "Video Edit Tool",
       description: "Turns a raw screen recording into a clean demo: cuts dead time, covers sensitive text with demo values and OCR-checks every frame.",
       tech: ["Python", "FFmpeg", "OCR"],
+      repo: "video-edit-tool",
+      language: "Python",
+      topics: ["python", "cli", "ffmpeg", "ocr", "video-editing"],
+      banner: "./assets/banners/video-edit-tool.webp",
       url: "https://github.com/PraveenRamesh04/video-edit-tool",
       links: { github: "https://github.com/PraveenRamesh04/video-edit-tool" }
     },
@@ -121,6 +155,10 @@ export const portfolioData = {
       name: "Remotion Intro Video",
       description: "A 78-second intro video written in React and rendered with Remotion, with a local voiceover and a generated music bed.",
       tech: ["TypeScript", "React", "Remotion"],
+      repo: "remotion-intro-video",
+      language: "TypeScript",
+      topics: ["react", "remotion", "typescript", "text-to-speech"],
+      banner: "./assets/banners/remotion-intro-video.webp",
       url: "https://github.com/PraveenRamesh04/remotion-intro-video",
       links: { github: "https://github.com/PraveenRamesh04/remotion-intro-video" }
     },
@@ -128,6 +166,10 @@ export const portfolioData = {
       name: "System Thinking",
       description: "Flutter app to map a system, see it as a diagram and review it with Gemini.",
       tech: ["Flutter", "Dart", "Gemini"],
+      repo: "system_thinking",
+      language: "Dart",
+      topics: ["flutter", "dart", "gemini-api", "mermaid"],
+      banner: "./assets/banners/system_thinking.webp",
       url: "https://github.com/PraveenRamesh04/system_thinking",
       links: { github: "https://github.com/PraveenRamesh04/system_thinking" }
     },
@@ -135,6 +177,10 @@ export const portfolioData = {
       name: "Product Deck Tool",
       description: "Builds an editable PowerPoint product deck from version-controlled text files, with asset slots and a copy check.",
       tech: ["Node.js", "PptxGenJS", "Python"],
+      repo: "product-deck-tool",
+      language: "JavaScript",
+      topics: ["nodejs", "python", "pptxgenjs", "powerpoint"],
+      banner: "./assets/banners/product-deck-tool.webp",
       url: "https://github.com/PraveenRamesh04/product-deck-tool",
       links: { github: "https://github.com/PraveenRamesh04/product-deck-tool" }
     },
@@ -142,8 +188,23 @@ export const portfolioData = {
       name: "Work Around",
       description: "Flutter job finder that sorts openings by distance from you or any place you type, as a list or a map.",
       tech: ["Flutter", "Dart", "Maps"],
+      repo: "work_around",
+      language: "Dart",
+      topics: ["flutter", "dart", "flutter-web", "maps"],
+      banner: "./assets/banners/work_around.webp",
       url: "https://github.com/PraveenRamesh04/work_around",
       links: { github: "https://github.com/PraveenRamesh04/work_around" }
+    },
+    {
+      name: "Portfolio site",
+      description: "This site: a static, GitHub-styled single page with in-page arcade games and no build step.",
+      tech: ["JavaScript", "Canvas", "GitHub Pages"],
+      repo: "PraveenRamesh04.github.io",
+      language: "JavaScript",
+      topics: ["javascript", "canvas-game", "github-pages", "static-site"],
+      banner: "./assets/banners/PraveenRamesh04.github.io.webp",
+      url: "https://github.com/PraveenRamesh04/PraveenRamesh04.github.io",
+      links: { github: "https://github.com/PraveenRamesh04/PraveenRamesh04.github.io" }
     },
     {
       name: "Auto Sprint",
@@ -173,11 +234,12 @@ export const portfolioData = {
     "Python"
   ],
   skillGroups: [
-    { name: "Mobile, Web & Desktop", items: ["Flutter", "Dart", "JavaScript", "HTML", "CSS"] },
-    { name: "Architecture", items: ["Clean Architecture", "Modular design", "REST APIs", "Async workflows"] },
+    { name: "Mobile, Web & Desktop", items: ["Flutter", "Dart", "Riverpod", "Provider", "Hive", "Drift", "SQLite", "JavaScript"] },
+    { name: "Python", items: ["CLI tools", "pytest", "unittest", "NumPy", "SciPy", "Pillow", "ffmpeg", "tesseract OCR"] },
+    { name: "APIs & Architecture", items: ["REST APIs", "Async workflows", "Firebase", "Clean Architecture", "Modular design"] },
     { name: "Delivery", items: ["Requirement gathering", "PRDs & specs", "Scrum", "Stakeholder reporting"] },
     { name: "Game & 3D", items: ["Unity", "C#", "VR", "HTML5 Canvas"] },
-    { name: "Practice", items: ["Performance tuning", "Security", "AI-assisted development", "Python"] }
+    { name: "Practice", items: ["Performance tuning", "Security", "AI-assisted development", "Git & CI/CD"] }
   ],
   playground: [
     { name: "Tactiko", note: "itch.io", url: "https://praveenramesh.itch.io/tactiko" },
