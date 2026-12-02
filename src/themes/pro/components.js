@@ -127,7 +127,8 @@ export function renderNav(data) {
 
   const top = create('div', 'gh-top');
   const brand = create('a', 'gh-brand', { href: '#top' });
-  brand.appendChild(text('span', 'gh-brand-mark', 'PR', { 'aria-hidden': 'true' }));
+  if (hero.avatar) brand.appendChild(create('img', 'gh-brand-avatar', { src: hero.avatar, alt: '', width: '32', height: '32' }));
+  else brand.appendChild(text('span', 'gh-brand-mark', 'PR', { 'aria-hidden': 'true' }));
   brand.appendChild(text('span', 'gh-brand-name', hero.login || hero.name));
   top.appendChild(brand);
 
@@ -166,17 +167,40 @@ export function renderNav(data) {
     list.appendChild(li);
   });
   tabs.appendChild(list);
-  // mark the tab whose section was last clicked
-  tabs.addEventListener('click', (e) => {
-    const a = e.target.closest('a.gh-tab');
-    if (!a) return;
+  const select = (a) => {
     tabs.querySelectorAll('.gh-tab').forEach((t) => {
       t.classList.toggle('is-selected', t === a);
-      if (t === a) t.setAttribute('aria-current', 'page');
+      if (t === a) t.setAttribute('aria-current', 'true');
       else t.removeAttribute('aria-current');
     });
+  };
+  tabs.addEventListener('click', (e) => {
+    const a = e.target.closest('a.gh-tab');
+    if (a) select(a);
   });
   header.appendChild(tabs);
+
+  // as the page scrolls, select the tab of the last section whose top has passed the tab bar
+  setTimeout(() => {
+    const links = [...tabs.querySelectorAll('.gh-tab')];
+    const targets = links.map((a) => [a, document.getElementById(a.getAttribute('href').slice(1))]).filter(([, t]) => t);
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const line = tabs.getBoundingClientRect().bottom + 24;
+      let current = targets[0];
+      targets.forEach((pair) => {
+        if (pair[1].getBoundingClientRect().top <= line) current = pair;
+      });
+      // at the very bottom the last short sections never reach the line
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = targets[targets.length - 1];
+      if (current) select(current[0]);
+    };
+    window.addEventListener('scroll', () => {
+      if (!queued) { queued = true; setTimeout(update, 60); }
+    }, { passive: true });
+    update();
+  }, 0);
   return header;
 }
 
@@ -223,9 +247,9 @@ export function renderSidebar(data) {
     block.appendChild(text('h2', 'gh-side-h', 'Highlights'));
     const ul = create('ul', 'gh-highlights');
     data.impact.forEach((m) => {
-      const li = create('li');
+      const li = create('li', '', { title: `${m.value} ${m.label}` });
       li.appendChild(text('strong', '', m.value));
-      li.appendChild(text('span', '', m.label));
+      li.appendChild(text('span', '', m.label.split(' — ')[0]));
       ul.appendChild(li);
     });
     block.appendChild(ul);
@@ -321,19 +345,35 @@ export function renderPython(data) {
   body.classList.add('gh-markdown', 'gh-python');
   const copy = create('div', 'gh-python-copy');
   copy.appendChild(text('p', '', py.intro));
-  const ul = create('ul', 'gh-checklist');
+  // group the points under their repo, in first-seen order
+  const groups = new Map();
   py.points.forEach((pt) => {
-    const li = create('li');
-    li.appendChild(icon('check', 'gh-icon gh-ok'));
-    const line = inline('span', '', pt.text);
-    if (pt.repo) {
-      line.appendChild(document.createTextNode(' '));
-      line.appendChild(externalLink(`https://github.com/PraveenRamesh04/${pt.repo}`, pt.repo, 'gh-repo-ref'));
-    }
-    li.appendChild(line);
-    ul.appendChild(li);
+    if (!groups.has(pt.repo)) groups.set(pt.repo, []);
+    groups.get(pt.repo).push(pt.text);
   });
-  copy.appendChild(ul);
+  const projects = new Map((data.projects || []).map((p) => [p.repo, p]));
+  const repoList = create('div', 'gh-py-repos');
+  groups.forEach((points, repo) => {
+    const block = create('div', 'gh-py-repo');
+    const head = create('h3', 'gh-py-repo-head');
+    head.appendChild(icon('repo'));
+    head.appendChild(externalLink(`https://github.com/PraveenRamesh04/${repo}`, repo, 'gh-repo-name'));
+    const meta = projects.get(repo);
+    if (meta && meta.topics && meta.topics.includes('python') && meta.language !== 'Python') {
+      head.appendChild(text('span', 'gh-label', `Python tools in a ${meta.language} repo`));
+    }
+    block.appendChild(head);
+    const ul = create('ul', 'gh-checklist');
+    points.forEach((t) => {
+      const li = create('li');
+      li.appendChild(icon('check', 'gh-icon gh-ok'));
+      li.appendChild(inline('span', '', t));
+      ul.appendChild(li);
+    });
+    block.appendChild(ul);
+    repoList.appendChild(block);
+  });
+  copy.appendChild(repoList);
 
   if ((py.apis || []).length) {
     copy.appendChild(text('h3', 'gh-md-h3', 'APIs and backend integration in my app work'));

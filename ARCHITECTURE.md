@@ -1082,11 +1082,11 @@ A GitHub-inspired dark theme in `src/themes/pro/`, loaded by default: Primer-lik
 | 9 | `renderPlayground` | `playground[]` (`game` = in-browser module, `url` = external) |
 | 10 | `renderContact` | `contact`, `links` |
 
-**Layout.** `#site-root` is a two-column grid: `renderSidebar` sits in column 1, every other section in column 2. Below 768px it becomes one column. The header is full-bleed; its top bar scrolls away and the tabs stay.
+**Layout.** `#site-root` is a two-column grid: `renderSidebar` sits in column 1, every other section in column 2. Below 768px it becomes one column. The header is full-bleed; its top bar scrolls away and the tabs stay. A scroll listener selects the tab of the last section whose top has passed the tab bar. The Python section groups its points by repo.
 
 **Games.** `main.js` listens for clicks on any `[data-game]` element and opens that module's `mountArcade()` in the shared overlay. Playground tiles and the neo themes' header icons both use this. Escape or the Close button stops the game and returns focus to the button that opened it.
 
-**Images.** Pinned cards use each repo's `docs/banner.png`, resized to 1200px WebP in `assets/banners/`. The avatar is `assets/avatar.webp`, a square crop of `assets/profile-a.jpg`.
+**Images.** Pinned cards use each repo's `docs/banner.png`, resized to 1200px WebP in `assets/banners/`. The avatar is `assets/avatar.webp`: `assets/profile-a.jpg` with its baked-in checkerboard replaced by the cream card colour, framed square around the head (600px).
 
 **Résumé.** `links.resume` points at `assets/Praveen-Ramesh-Resume.pdf`; the top bar, sidebar, experience and contact sections all link to it.
 

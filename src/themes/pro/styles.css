@@ -143,6 +143,7 @@ code { font-family: var(--mono); font-size: 85%; padding: .15em .4em; background
   background: var(--surface-2); border: 1px solid var(--border);
   font: 700 12px var(--mono); color: var(--fg); letter-spacing: .02em;
 }
+.gh-brand-avatar { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: #faf3e1; }
 .gh-top-actions { display: flex; align-items: center; gap: 16px; }
 .gh-top-link { color: var(--fg); font-size: 14px; font-weight: 500; }
 .gh-top-link:hover { color: var(--fg-muted); text-decoration: none; }
@@ -188,6 +189,7 @@ code { font-family: var(--mono); font-size: 85%; padding: .15em .4em; background
 .gh-side-h { font-size: 16px; font-weight: 600; }
 .gh-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .gh-highlights li {
+  cursor: default;
   display: flex; flex-direction: column; gap: 2px; padding: 10px 12px;
   border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
 }
@@ -215,11 +217,15 @@ code { font-family: var(--mono); font-size: 85%; padding: .15em .4em; background
 /* Python & backend */
 .gh-python { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .gh-python-copy { display: flex; flex-direction: column; gap: 14px; }
+.gh-py-repos { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); }
+.gh-py-repo { padding: 14px 16px; border-top: 1px solid var(--border-muted); display: flex; flex-direction: column; gap: 10px; }
+.gh-py-repo:first-child { border-top: 0; }
+.gh-py-repo-head { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.gh-py-repo-head .gh-label { margin-left: auto; }
 .gh-checklist { display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
 .gh-checklist li { display: flex; gap: 10px; align-items: flex-start; }
 .gh-checklist .gh-icon { margin-top: 3px; }
 .gh-ok { color: var(--success-fg); }
-.gh-repo-ref { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
 .gh-term {
   margin: 0; padding: 16px; overflow-x: auto;
   font: 13px/1.6 var(--mono);

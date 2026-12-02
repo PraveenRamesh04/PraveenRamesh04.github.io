@@ -96,12 +96,13 @@ export const portfolioData = {
       company: "Nativewit Technologies Pvt Ltd",
       duration: "June 2023 – Present",
       points: [
-        "Built 3 production Flutter apps for mobile, web and desktop, focused on performance and optimisation",
-        "Owned the product lifecycle — requirement gathering, PRD and specs through sprint planning and delivery",
-        "Led and supported the team as scrum master: ran daily stand-ups and kept work aligned to agreed processes and guidelines",
-        "Shared detailed progress reports with stakeholders and handled client communication",
-        "Designed modular, feature-first app architecture that keeps large codebases maintainable",
-        "Used AI-assisted development to speed up delivery and refactoring"
+        "Built and delivered 3 production Flutter apps for Android, iOS, web and desktop from one Dart codebase, focused on performance",
+        "Integrated REST APIs with async/await, Futures and Streams for large-file uploads, transcoding and transcription workflows and in-app chat",
+        "Designed a modular, feature-first Clean Architecture with Riverpod and Provider, keeping UI, logic and data layers testable",
+        "Stored data locally with Hive, Isar, SQLite and Drift, and tokens securely with Flutter Secure Storage",
+        "Wrote unit, widget and integration tests; profiled performance and memory with Flutter DevTools",
+        "Served as Scrum Master and owned requirements, PRDs, specs, client communication and stakeholder reports",
+        "Ran delivery through Git branching, pull requests, code reviews and CI/CD releases, with AI-assisted development"
       ]
     },
     {
