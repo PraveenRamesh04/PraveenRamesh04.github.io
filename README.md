@@ -1,32 +1,41 @@
-# Portfolio (Neo-Brutalism)
+# Praveen Ramesh — Portfolio
 
-Modular vanilla JS portfolio scaffold using ES modules and Vite. Themeable (neo + future mario).
+My personal portfolio site: a static single-page app with three switchable themes and small arcade games you can play in the page, with no framework and no build step.
 
-Quick start (no Node required):
+![Portfolio banner](docs/banner.png)
 
-Serve the folder as static files and open in the browser. Example using Python's simple server:
+**Try it:** [praveenramesh.work](https://praveenramesh.work)
+
+## Features
+- Three themes: **pro** (default), **neo-dark** and **neo**. Pick one with `?theme=neo-dark` or `?theme=neo`.
+- Three canvas arcade games in the Playground section: a maze chaser, Snake and a space shooter.
+- All content lives in one data file, so the text changes without touching the layout.
+- Respects `prefers-reduced-motion`.
+
+## Built with
+HTML · CSS · vanilla JavaScript (native ES modules) · Canvas 2D · GitHub Pages
+
+## Run it
+Needs: Python 3 (or any static file server).
 
 ```bash
+git clone https://github.com/PraveenRamesh04/PraveenRamesh04.github.io.git
+cd PraveenRamesh04.github.io
 python3 -m http.server 5173
-# then open http://localhost:5173
 ```
 
-If you prefer Node/Vite for HMR during development, use the existing `package.json` scripts.
+Then open <http://localhost:5173>.
 
-Project layout:
+## How it works
+- `index.html` loads `src/main.js` as a module; there is no bundler.
+- `src/core/themeManager.js` loads a theme's `styles.css` and `components.js` on demand.
+- `src/core/renderer.js` builds the page from `src/data/portfolioData.js` with the active theme's components.
+- Each game in `src/games/` is imported only when opened; its start function returns a stop function that cleans up.
 
-/src
-  /core - theme manager + renderer
-  /data - `portfolioData.js` (content only)
-  /themes/neo - CSS + components
-  main.js
+[ARCHITECTURE.md](ARCHITECTURE.md) walks through every module.
 
-Add new themes under `/src/themes` and call `themeManager.setTheme('mario')`.
+## Highlights
+Themes swap at runtime without a build: each theme is a CSS file plus a components module that renders the same data, so a new look is one folder under `src/themes/`.
 
-To remove `node_modules` and avoid Node entirely, delete `node_modules/` and `package.json` (optional).
-# Porfolio (placeholder)
-
-This is a minimal placeholder README for the repository.
-
-- Repository name originally created as `porfolio`.
-- Contents: `index.html` (dummy).
+## License
+© 2026 Praveen Ramesh. All rights reserved.
